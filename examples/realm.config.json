@@ -1,0 +1,13 @@
+{
+  "baseUrl": "http://localhost:8083",
+  "name": "example",
+  "addr": "127.0.0.1:8083",
+  "sites": [
+    { "id": "example", "name": "A small static site", "origins": ["http://localhost:8123"],
+      "url": "http://localhost:8123/fediweb-realm-sdk/examples/static-site/" }
+  ],
+  "groups": [
+    { "id": "example-guestbook", "name": "Guestbook", "sites": ["example"],
+      "limits": { "perPersonDay": 5, "minGapSeconds": 20, "maxItems": 300 } }
+  ]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example blog</title>
+  <!--
+    A plain static page with the realm's social layer: one script tag, then custom elements
+    wherever they should show. No build step, no backend of its own. data-announce="visit"
+    makes each visit public ("Velvet Finch arrived at Example blog"), so the live feed below has
+    something to show; without it the page connects quietly.
+
+    Run it: start a realm with ../realm.config.json, serve the folder that holds
+    fediweb-realm-sdk on :8123, open
+    http://localhost:8123/fediweb-realm-sdk/examples/static-site/
+  -->
+  <script type="module" src="../../src/fediweb-realm.js"
+          data-realm="http://localhost:8083" data-site="example" data-announce="visit"></script>
+  <style>
+    :root { --ink: #2b2433; --paper: #fbf6ea; --muted: #7a6f80; --accent: #d9673b; --line: #e6dcc6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Georgia, serif; }
+    header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; padding-top: 1.4rem; }
+    header h1 { font-size: 1.5rem; margin: 0; letter-spacing: .02em; }
+    header nav { display: flex; gap: 1rem; font-size: .95rem; }
+    header a { color: inherit; }
+    .social { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font: 14px/1.4 ui-monospace, Menlo, monospace; }
+
+    /* Who's here, drawn as little walkers: one per visitor (up to 8), CSS keyframes only. */
+    .meadow { position: relative; height: 40px; margin: .8rem auto 0; max-width: 46rem; overflow: hidden; border-bottom: 2px dashed var(--line); }
+    .walker { position: absolute; bottom: 2px; width: 24px; height: 24px; image-rendering: pixelated;
+      background: var(--sprite) 0 0 / 48px 24px no-repeat;
+      animation: step .5s steps(2) infinite, stroll var(--t, 14s) linear infinite alternate; }
+    .walker.you { filter: hue-rotate(160deg) saturate(1.4); }
+    @keyframes step { to { background-position: -48px 0; } }
+    @keyframes stroll { from { left: 0; } to { left: calc(100% - 24px); } }
+
+    main h2 { font-size: 1.15rem; margin: 2rem 0 .4rem; }
+    .card h2 { margin-top: 0; }
+    article p, article li { margin: .5rem 0; }
+    article ul { padding-left: 1.2rem; }
+    .card { border: 2px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; background: #fffdf7; }
+    realm-guestbook { font: 15px/1.45 ui-monospace, Menlo, monospace; }
+    recently-here { --rh-bg: #fffdf7; --rh-accent: var(--accent); --rh-font: ui-monospace, Menlo, monospace; box-shadow: none; border: 2px solid var(--line); }
+    button.bell { font: inherit; border: 2px solid var(--ink); background: #fff; border-radius: 6px; padding: .2rem .7rem; cursor: pointer; }
+    button.bell:active { transform: translateY(1px); }
+    footer { color: var(--muted); font-size: .85rem; padding: 2rem 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Example blog</h1>
+    <nav><a href="./">Home</a><a href="#guestbook">Guestbook</a></nav>
+    <div class="social">
+      <realm-here one="{n} reader here" many="{n} readers here" title=""></realm-here>
+      <realm-signin></realm-signin>
+    </div>
+  </header>
+  <div class="meadow" aria-hidden="true"></div>
+
+  <main>
+    <article>
+      <h2>What this page gets from its realm</h2>
+      <p>This is a static page with one script tag. The social parts come from the realm SDK:</p>
+      <ul>
+        <li>The counter in the header shows how many readers are on this site now
+          (<code>&lt;realm-here&gt;</code>). The figures below the header are drawn from the same
+          count, one per reader.</li>
+        <li>Next to it is your pseudonym. Sign in with a fediverse account to use your own name
+          (<code>&lt;realm-signin&gt;</code>).</li>
+        <li>The bell sends a public interaction that every page in the realm can watch for.</li>
+        <li>Signed-in readers can write in the guestbook (<code>&lt;realm-guestbook&gt;</code>).</li>
+        <li>The list at the bottom is the realm's recent public activity
+          (<code>&lt;recently-here&gt;</code>).</li>
+      </ul>
+      <p>Open this page in a second window and another reader arrives.</p>
+      <p><button type="button" class="bell" data-ring>Ring the bell</button>
+        <span class="bell-note" hidden>Everyone in the realm saw that.</span></p>
+    </article>
+
+    <section id="guestbook" class="card">
+      <h2>Guestbook</h2>
+      <realm-guestbook empty="No entries yet. Sign in and be the first."></realm-guestbook>
+    </section>
+
+    <section>
+      <recently-here limit="5"></recently-here>
+    </section>
+  </main>
+
+  <footer>Only the page and a pseudonym leave this browser. Signing in is up to you.</footer>
+
+  <script type="module">
+    // The two-frame walker, drawn from a pixel map (original art, CC0). '.' is transparent.
+    const frames = [
+      ['..oooo..', '..o##o..', '..oooo..', '.bbbbbb.', 'b.bbbb.b', '..bbbb..', '..l..l..', '.l....l.'],
+      ['..oooo..', '..o##o..', '..oooo..', '..bbbb..', '.bbbbbb.', '..bbbb..', '...ll...', '...ll...'],
+    ];
+    const colours = { o: '#3a2f45', '#': '#f2c79b', b: '#d9673b', l: '#3a2f45' };
+    const rects = frames.flatMap((rows, f) => rows.flatMap((row, y) => [...row].map((c, x) =>
+      colours[c] ? `<rect x="${f * 8 + x}" y="${y}" width="1" height="1" fill="${colours[c]}"/>` : '')));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8" shape-rendering="crispEdges">${rects.join('')}</svg>`;
+    document.documentElement.style.setProperty('--sprite', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+
+    const meadow = document.querySelector('.meadow');
+    document.querySelector('realm-here').addEventListener('realm-here:change', e => {
+      const n = Math.min(8, Math.max(1, e.detail.count)); // you are always here
+      while (meadow.children.length < n) {
+        const w = document.createElement('div');
+        w.className = 'walker' + (meadow.children.length ? '' : ' you');
+        w.style.setProperty('--t', `${10 + Math.random() * 10}s`);
+        w.style.animationDelay = `0s, -${Math.random() * 10}s`;
+        meadow.append(w);
+      }
+      while (meadow.children.length > n) meadow.lastElementChild.remove();
+    });
+
+    // A public interaction: every page in the realm can watch for it.
+    const realm = await window.fediweb.connection();
+    document.querySelector('[data-ring]').addEventListener('click', async () => {
+      await realm.interact({ id: 'bell', name: 'Bell', verb: 'ring' });
+      document.querySelector('.bell-note').hidden = false;
+    });
+  </script>
+</body>
+</html>

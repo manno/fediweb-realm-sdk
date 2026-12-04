@@ -1,0 +1,5 @@
+{{- /* In a content file: {{< realm-here >}} or {{< realm-here scope="page" one="{n} reader" many="{n} readers" >}} */ -}}
+<realm-here
+  {{- with .Get "scope" }} scope="{{ . }}"{{ end }}
+  {{- with .Get "one" }} one="{{ . }}"{{ end }}
+  {{- with .Get "many" }} many="{{ . }}"{{ end }}></realm-here>

@@ -1,0 +1,29 @@
+{
+  "name": "fediweb-realm-sdk",
+  "version": "0.1.0",
+  "description": "Add a social layer to any website: who's here, fediverse sign-in, guestbooks and live activity, through a fediweb realm",
+  "type": "module",
+  "main": "src/fediweb-realm.js",
+  "types": "src/fediweb-realm.d.ts",
+  "exports": {
+    ".": { "types": "./src/fediweb-realm.d.ts", "default": "./src/fediweb-realm.js" },
+    "./realm": { "types": "./src/realm.d.ts", "default": "./src/realm.js" },
+    "./connect": { "types": "./src/connect.d.ts", "default": "./src/connect.js" },
+    "./elements": { "types": "./src/elements.d.ts", "default": "./src/elements.js" },
+    "./room": { "types": "./src/room.d.ts", "default": "./src/room.js" },
+    "./group": { "types": "./src/group.d.ts", "default": "./src/group.js" },
+    "./guestbook": { "types": "./src/guestbook.d.ts", "default": "./src/guestbook.js" },
+    "./recently-here": { "types": "./src/recently-here.d.ts", "default": "./src/recently-here.js" },
+    "./events.schema.json": "./events.schema.json",
+    "./package.json": "./package.json"
+  },
+  "keywords": ["fediverse", "activitypub", "mastodon", "guestbook", "presence", "web-components"],
+  "license": "Apache-2.0",
+  "files": ["src", "events.schema.json"],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@cfworker/json-schema": "4.1.8"
+  }
+}

@@ -1,0 +1,6 @@
+{{- /* In a content file: {{< realm-guestbook >}}, or {{< realm-guestbook context="tower" group="my-site-guestbook" >}} */ -}}
+<realm-guestbook
+  {{- with .Get "group" }} group="{{ . }}"{{ end }}
+  {{- with (.Get "context") | default (.Get "book") }} context="{{ . }}"{{ end }}
+  {{- with .Get "empty" }} empty="{{ . }}"{{ end }}
+  {{- with .Get "placeholder" }} placeholder="{{ . }}"{{ end }}></realm-guestbook>

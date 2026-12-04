@@ -1,0 +1,9 @@
+# Add to your site's hugo.toml (or config.toml).
+[params.fediweb]
+  realm = "https://realm.example.org"     # the realm your site joins
+  site  = "my-site"                       # your site's id in that realm's config
+  # Announce every page view publicly ("Velvet Finch arrived at <page title>"): in the realm's
+  # live feed, its outbox and the realms it federates with. Off by default.
+  # announce = true
+  # Where the SDK is served from. Default: your own copy in static/fediweb-realm-sdk/
+  # sdk = "/fediweb-realm-sdk/src/fediweb-realm.js"

@@ -1,0 +1,2 @@
+{{- /* In a content file: {{< recently-here limit="6" >}} */ -}}
+<recently-here limit="{{ .Get "limit" | default "6" }}"></recently-here>

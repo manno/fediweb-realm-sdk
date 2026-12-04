@@ -1,0 +1,8 @@
+{{- /* The realm's social layer. Include once, in <head> of layouts/_default/baseof.html:
+       {{ partial "fediweb.html" . }}
+     Configured by [params.fediweb] in hugo.toml; renders nothing without it. */ -}}
+{{- with site.Params.fediweb }}
+<script type="module" src="{{ .sdk | default "/fediweb-realm-sdk/src/fediweb-realm.js" | relURL }}"
+        data-realm="{{ .realm }}" data-site="{{ .site }}" data-name="{{ site.Title }}"
+        {{- if .announce }} data-announce="visit"{{ end }}></script>
+{{- end }}
